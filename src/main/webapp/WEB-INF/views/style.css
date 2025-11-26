@@ -1,0 +1,120 @@
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #0b0e18;
+    color: #e2e8f0;
+}
+
+h2, h3 {
+    text-align: center;
+    margin-top: 20px;
+    color: #84c1ff;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    margin-top: 20px;
+}
+
+/* ========================= APOD IMAGE ========================= */
+#img-of-the-day {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 150, 255, 0.4);
+    margin-bottom: 25px;
+}
+
+/* ========================= COMMENT FORM ========================= */
+.comment-form {
+    background: #141a29;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #1f2735;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.05);
+    margin-bottom: 20px;
+}
+
+.comment-form label {
+    display: block;
+    margin: 10px 0 4px;
+    color: #9bb5d4;
+}
+
+.comment-form input[type="text"],
+.comment-form input[type="number"],
+.comment-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #2f3a4d;
+    background: #101625;
+    color: #dbe6f3;
+}
+
+.comment-form button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    background: #1e88ff;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.comment-form button:hover {
+    background: #1070e2;
+}
+
+/* ========================= COMMENTS ========================= */
+.comment {
+    background: #0f1522;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #1d2433;
+}
+
+.comment .rating {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffd15c;
+}
+
+.comment .likes {
+    margin-top: 10px;
+    color: #9badc7;
+}
+
+.like-button {
+    padding: 6px 14px;
+    border-radius: 6px;
+    background: #2a354a;
+    color: #e2e8f0;
+    border: 1px solid #3c4a63;
+    cursor: pointer;
+}
+
+.like-button:hover {
+    background: #3b4a66;
+}
+
+/* ========================= SCROLLBAR ========================= */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #101625;
+}
+::-webkit-scrollbar-thumb {
+    background: #1f2735;
+    border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #2f3a4d;
+}

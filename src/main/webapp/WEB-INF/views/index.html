@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>APOD - Picture of the Day</title>
+    <style>
+        body { font-family: Georgia, serif; margin: 20px; }
+        img#img-of-the-day { width: 100%; max-height: 500px; object-fit: cover; border: 1px solid #ccc; }
+        .comment-form { margin-top: 16px; }
+        .comment { border-top: 1px solid #ddd; padding: 10px 0; }
+        .rating { font-size: 22px; font-weight: bold; }
+        .likes { margin-top: 6px; }
+        .like-button { margin-left: 8px; }
+    </style>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h2>NASA Image of the Day</h2>
+
+<img id="img-of-the-day" src="" alt="APOD">
+
+<script>
+    let apiKey = 'YbjypgGRlb5rJSas6h4R0EWsk4dQHXqRTabFxFQF';
+    let query = 'https://api.nasa.gov/planetary/apod?api_key=' + apiKey;
+
+    let request = new XMLHttpRequest();
+    request.open('GET', query);
+
+    request.onload = function() {
+        if (request.status === 200) {
+            let response = JSON.parse(request.responseText);
+            document.getElementById('img-of-the-day').setAttribute('src', response.url);
+        }
+    };
+
+    request.send();
+</script>
+
+<div class="comment-form">
+    <form th:action="@{/add}" th:object="${comment}" method="post">
+        <div>
+            <label>Rating (1-5):</label>
+            <input type="number" th:field="*{rating}" min="1" max="5" required>
+        </div>
+        <div>
+            <label>Author:</label>
+            <input type="text" th:field="*{author}" placeholder="Your name">
+        </div>
+        <div>
+            <label>Feedback:</label><br>
+            <textarea th:field="*{feedback}" rows="4" cols="70"></textarea>
+        </div>
+        <div>
+            <button type="submit">Comment</button>
+        </div>
+    </form>
+</div>
+
+<h3>Today's Comments</h3>
+
+<div th:each="c : ${comments}">
+    <div class="comment">
+        <div class="rating">+<span th:text="${c.rating}">5</span></div>
+        <div th:text="${c.feedback}">Great photo</div>
+        <div>by <span th:text="${c.author}">Anonymous</span></div>
+        <div class="likes"><span th:text="${c.likes}">0</span> likes
+            <form th:action="@{'/like/' + ${c.id}}" method="post" style="display:inline;">
+                <button type="submit" class="like-button">Like</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
